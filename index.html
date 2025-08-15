@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <!--
+    Projeto: Página de torcedores do Palmeiras
+    Objetivo: Apresentar a história do clube, próximos jogos e resultados recentes
+    Autor: Anderson + ChatGPT
+    Observações:
+      - CSS e JS separados (style.css e script.js)
+      - Layout minimalista, mobile-first, bem comentado
+      - Tipografia: Caveat (títulos) e Roboto (textos)
+      - Paleta: #10471A, #0C3915, #135520
+  -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="História do Palmeiras, próximos jogos, resultados e curiosidades para a torcida." />
+  <title>Palmeiras • História, Próximos Jogos e Resultados</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <!-- CSS separado -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Favicon genérico (pode trocar depois) -->
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+</head>
+<body>
+  <!-- Link de pular conteúdo para acessibilidade -->
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- Header fixo com logo e menu -->
+  <header id="topo" class="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand" aria-label="Página inicial">
+        <img src="logo.svg" alt="Marca do site (não-oficial)" class="brand-logo" width="40" height="40" />
+        <span class="brand-name">Palmeiras</span>
+      </a>
+
+      <!-- Botão hamburguer para mobile -->
+      <button class="nav-toggle" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+
+      <!-- Navegação principal -->
+      <nav id="menu" class="site-nav" aria-label="Navegação principal">
+        <ul>
+          <li><a href="#hero">Início</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#destaques">Destaques</a></li>
+          <li><a href="#jogos">Jogos</a></li>
+          <li><a href="#depoimentos">Depoimentos</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- HERO -->
+    <section id="hero" class="hero section reveal reveal-up" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <h1 id="hero-title" class="display">Verde que te quero verde</h1>
+          <p class="lead">
+            Toda a trajetória do <strong>Palmeiras</strong> em um só lugar — das origens
+            às conquistas atuais. Acompanhe também os próximos jogos e resultados.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#jogos">Ver próximos jogos</a>
+            <a class="btn btn-ghost" href="#sobre">Conheça a história</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <!-- Arte simples em SVG para manter leve -->
+          <svg viewBox="0 0 300 300" class="hero-svg" role="img" aria-label="Elemento decorativo em verde">
+            <defs>
+              <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#135520"/>
+                <stop offset="100%" stop-color="#10471A"/>
+              </linearGradient>
+            </defs>
+            <circle cx="150" cy="150" r="120" fill="url(#g)" opacity="0.15"/>
+            <circle cx="110" cy="120" r="60" fill="url(#g)" opacity="0.25"/>
+            <circle cx="200" cy="180" r="50" fill="url(#g)" opacity="0.25"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre" class="section reveal" aria-labelledby="sobre-title">
+      <div class="container">
+        <h2 id="sobre-title" class="section-title">Sobre o projeto</h2>
+        <p class="muted">
+          Objetivo principal: apresentar aos torcedores do Palmeiras toda a história do clube até os momentos atuais, de forma clara e acessível.
+          Nesta página, você encontra um resumo histórico, destaques e uma área com <strong>próximos jogos</strong> e <strong>resultados recentes</strong>.
+        </p>
+      </div>
+    </section>
+
+    <!-- DESTAQUES / SERVIÇOS -->
+    <section id="destaques" class="section reveal" aria-labelledby="destaques-title">
+      <div class="container">
+        <h2 id="destaques-title" class="section-title">Destaques</h2>
+        <div class="grid cards-3">
+          <article class="card">
+            <div class="icon">
+              <!-- Ícone História -->
+              <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+                <path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 1-2-2V5zM6 7h11M6 11h11M6 15h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>História completa</h3>
+            <p>Da fundação às grandes conquistas — uma linha do tempo clara e objetiva.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon">
+              <!-- Ícone Calendário -->
+              <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+                <path d="M16 2v4M8 2v4M3 10h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Calendário de jogos</h3>
+            <p>Agenda atualizada de partidas, com datas, horários e competições.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon">
+              <!-- Ícone Gráfico -->
+              <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+                <path d="M3 3v18h18" fill="none" stroke="currentColor" stroke-width="2"/>
+                <path d="M7 15l3-3 3 2 4-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Resultados & estatísticas</h3>
+            <p>Acompanhe placares recentes e evolução do desempenho ao longo da temporada.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOGOS (Próximos & Resultados) -->
+    <section id="jogos" class="section reveal" aria-labelledby="jogos-title">
+      <div class="container">
+        <h2 id="jogos-title" class="section-title">Jogos</h2>
+
+        <div class="split">
+          <!-- Próximos jogos -->
+          <div class="split-col">
+            <h3 class="subtle-title">Próximos jogos</h3>
+            <ul id="lista-proximos" class="list list-games" aria-live="polite">
+              <!-- Conteúdo injetado via JS -->
+            </ul>
+          </div>
+
+          <!-- Resultados recentes -->
+          <div class="split-col">
+            <h3 class="subtle-title">Resultados recentes</h3>
+            <ul id="lista-resultados" class="list list-games" aria-live="polite">
+              <!-- Conteúdo injetado via JS -->
+            </ul>
+          </div>
+        </div>
+
+        <!-- Nota sobre dados -->
+        <p class="note">
+          <strong>Nota:</strong> Os dados exibidos abaixo são exemplos locais.
+          Para dados reais, integre uma API de resultados/jogos e atualize <code>script.js</code> (veja os comentários no arquivo).
+        </p>
+      </div>
+    </section>
+
+    <!-- DEPOIMENTOS -->
+    <section id="depoimentos" class="section reveal" aria-labelledby="depoimentos-title">
+      <div class="container">
+        <h2 id="depoimentos-title" class="section-title">Depoimentos dos torcedores</h2>
+        <div class="grid cards-3">
+          <figure class="testimonial card">
+            <blockquote>
+              “Acompanho tudo por aqui. Prático e direto ao ponto!”
+            </blockquote>
+            <figcaption>— Bianca, SP</figcaption>
+          </figure>
+          <figure class="testimonial card">
+            <blockquote>
+              “Adorei o visual minimalista e as informações objetivas.”
+            </blockquote>
+            <figcaption>— Lucas, PR</figcaption>
+          </figure>
+          <figure class="testimonial card">
+            <blockquote>
+              “Agora fico por dentro dos jogos sem perder nada.”
+            </blockquote>
+            <figcaption>— Marina, SC</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section reveal" aria-labelledby="faq-title">
+      <div class="container">
+        <h2 id="faq-title" class="section-title">FAQ</h2>
+        <details class="faq-item">
+          <summary>As informações de jogos são oficiais?</summary>
+          <p>Por padrão, usamos exemplos locais. Para oficializar, conecte uma API confiável de calendário e resultados.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Posso receber alertas de novas partidas?</summary>
+          <p>Sim, é possível adicionar notificações do navegador e/ou assinaturas por e-mail com integração extra.</p>
+        </details>
+        <details class="faq-item">
+          <summary>O site é compatível com celular?</summary>
+          <p>Sim. O layout é <em>mobile-first</em> e se adapta a tablets e desktops.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Como contribuir com informações históricas?</summary>
+          <p>Use o formulário de contato para enviar correções ou materiais.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Este site usa o escudo oficial?</summary>
+          <p>Não. Utilizamos uma marca genérica não-oficial por questões de direitos autorais.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato" class="section reveal" aria-labelledby="contato-title">
+      <div class="container">
+        <h2 id="contato-title" class="section-title">Fale com a gente</h2>
+
+        <form id="form-contato" class="form" novalidate>
+          <div class="field">
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" name="nome" placeholder="Seu nome" required />
+            <small class="error" id="err-nome" aria-live="polite"></small>
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="voce@exemplo.com" required />
+            <small class="error" id="err-email" aria-live="polite"></small>
+          </div>
+
+          <div class="field">
+            <label for="mensagem">Mensagem</label>
+            <textarea id="mensagem" name="mensagem" rows="4" placeholder="Como podemos ajudar?" required></textarea>
+            <small class="error" id="err-mensagem" aria-live="polite"></small>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Enviar</button>
+          <p class="form-success" id="form-sucesso" role="status" aria-live="polite" hidden>
+            Mensagem enviada com sucesso! 🎉
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <nav aria-label="Links do rodapé">
+        <ul class="footer-links">
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#jogos">Jogos</a></li>
+          <li><a href="#depoimentos">Depoimentos</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+
+      <div class="social">
+        <a href="#" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm5 5a5 5 0 1 0 0 10a5 5 0 0 0 0-10zm6.5-.25a1.25 1.25 0 1 0 0 2.5a1.25 1.25 0 0 0 0-2.5z" fill="currentColor"/></svg>
+        </a>
+        <a href="#" aria-label="YouTube">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M23 12s0-3.4-.44-5.06a3 3 0 0 0-2.12-2.12C18.78 4.38 12 4.38 12 4.38s-6.78 0-8.44.44A3 3 0 0 0 1.44 6.94C1 8.6 1 12 1 12s0 3.4.44 5.06a3 3 0 0 0 2.12 2.12C5.22 19.62 12 19.62 12 19.62s6.78 0 8.44-.44a3 3 0 0 0 2.12-2.12C23 15.4 23 12 23 12zM10 15.5v-7l6 3.5-6 3.5z" fill="currentColor"/></svg>
+        </a>
+        <a href="#" aria-label="Twitter/X">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 4l7.5 8.5L4.5 20h2.5l6-6.5L18.5 20H20l-7-7.5L19.5 4H17l-5.5 6L7 4H4z" fill="currentColor"/></svg>
+        </a>
+      </div>
+
+      <p class="copyright">© <span id="ano"></span> Projeto de fãs (não-oficial). Sem associação com a Sociedade Esportiva Palmeiras.</p>
+    </div>
+  </footer>
+
+  <!-- JS separado -->
+  <script src="script.js" defer></script>
+</body>
+</html>
